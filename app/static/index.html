@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Extraction — Image &amp; PDF → Markdown</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Text Extraction</h1>
+    <p class="tagline">
+      Tamil &amp; English · printed or handwritten · images &amp; PDFs → Markdown
+    </p>
+  </header>
+
+  <main>
+    <section id="dropzone" class="dropzone">
+      <input type="file" id="fileInput" multiple
+             accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp,.gif" hidden />
+      <div class="dropzone-inner">
+        <div class="dz-icon">⬆</div>
+        <p class="dz-title">Drop images or PDFs here</p>
+        <p class="dz-sub">or <button type="button" id="browseBtn" class="link">browse files</button></p>
+        <p class="dz-hint">JPG · PNG · WEBP · GIF · PDF — multiple files OK</p>
+      </div>
+    </section>
+
+    <div class="toolbar" id="toolbar" hidden>
+      <button id="downloadAllBtn" class="btn">Download all .md</button>
+      <button id="clearBtn" class="btn ghost">Clear</button>
+    </div>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <footer>
+    <p>Runs locally · powered by Claude vision</p>
+  </footer>
+
+  <template id="cardTemplate">
+    <article class="card">
+      <div class="card-head">
+        <span class="card-name"></span>
+        <span class="card-status"></span>
+      </div>
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab active" data-view="rendered">Preview</button>
+          <button class="tab" data-view="raw">Markdown</button>
+          <button class="dl btn small" type="button">Download .md</button>
+        </div>
+        <div class="view rendered"></div>
+        <pre class="view raw" hidden><code></code></pre>
+        <div class="error" hidden></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

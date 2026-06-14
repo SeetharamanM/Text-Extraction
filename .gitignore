@@ -1,0 +1,11 @@
+# Secrets — never commit your API key or password
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local test files
+_smoke.py

@@ -1,0 +1,22 @@
+# Render Blueprint. Push this repo to GitHub, then in Render choose
+# "New +" -> "Blueprint" and point it at the repo. Render reads this file,
+# creates the web service, and prompts you for the secret values below.
+services:
+  - type: web
+    name: text-extraction
+    runtime: python
+    plan: starter # "free" sleeps when idle; "starter" stays awake
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # you enter this in the Render dashboard (kept secret)
+      - key: APP_PASSWORD
+        sync: false # the login password for the published app
+      - key: APP_USERNAME
+        value: admin
+      - key: OCR_MODEL
+        value: claude-opus-4-8
+      - key: PYTHON_VERSION
+        value: 3.12.7
